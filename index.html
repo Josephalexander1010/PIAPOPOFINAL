@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pia Popo - Pia Legendaris Pontianak</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- VARIABLE WARNA & MOTIF --- */
+        :root {
+            --primary-color: #a03030; /* Merah Bata */
+            --primary-gradient: linear-gradient(to right, #a03030, #c44545);
+            --accent-color: #8b4513;  /* Coklat Kayu */
+            --text-dark: #3a1c1c;     
+            
+            /* WARNA BARU: Cream yang lebih pekat/kuning muda (Warna Kulit Pia) */
+            --bg-cream-rich: #fff0d1; 
+            
+            /* Motif Batik Abu-abu Halus */
+            --batik-pattern: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23999999' fill-opacity='0.15'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* --- RESET & BASIC STYLE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fcfcfc;
+            color: var(--text-dark);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .price, .classic-font, .action-title {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- HEADER / NAVBAR (PUTIH BERSIH) --- */
+        header {
+            /* Warna Header Putih agar kontras dengan body cream */
+            background-color: #ffffff; 
+            border-bottom: 4px solid var(--primary-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+            /* Shadow dipertegas agar header terlihat "mengambang" terpisah dari body */
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1); 
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-text h1 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .logo-text span {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            display: block;
+            font-size: 0.95rem;
+            color: var(--accent-color);
+            font-weight: 500;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        .btn-contact-nav {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(160, 48, 48, 0.3);
+        }
+
+        .btn-contact-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(160, 48, 48, 0.4);
+        }
+
+        /* --- HERO SECTION (WARNA CREAM/KUNING PEKAT) --- */
+        .hero {
+            text-align: center;
+            padding: 110px 20px 70px;
+            
+            /* Background Cream Pekat + Motif Batik */
+            background-color: var(--bg-cream-rich); 
+            background-image: var(--batik-pattern);
+            
+            /* Gradien halus di bawah agar menyatu ke putih pelan-pelan */
+            background: linear-gradient(180deg, var(--bg-cream-rich) 0%, #fffcf5 100%);
+            
+            border-bottom: 1px solid rgba(139, 69, 19, 0.1);
+        }
+
+        .hero h2 {
+            font-size: 3.8rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            line-height: 1.2;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: #555;
+            font-weight: 400;
+        }
+
+        /* --- ANIMATION --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- CATALOG SECTION --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            /* Pattern Batik di bagian katalog juga agar konsisten */
+            background-image: var(--batik-pattern);
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 40px 0 60px;
+            font-size: 2.5rem;
+            color: var(--text-dark);
+            font-weight: 800;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 90px;
+            height: 4px;
+            background: var(--primary-gradient);
+            margin: 20px auto 0;
+            border-radius: 2px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(139, 69, 19, 0.1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(160, 48, 48, 0.15);
+            border-color: var(--primary-color);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 260px;
+            background-color: #f8f8f8;
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .card-image img {
+            transform: scale(1.08);
+        }
+
+        .card-info {
+            padding: 25px;
+            text-align: center;
+            flex-grow: 1;
+            /* Latar belakang kartu sedikit cream agar menyatu */
+            background: linear-gradient(to bottom, #ffffff, #fff9ee);
+        }
+
+        .card-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .price {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .description {
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        /* --- ORDER SECTION --- */
+        .order-section-wrapper {
+            padding: 80px 20px;
+            /* Menggunakan warna background cream rich lagi untuk membedakan section */
+            background-color: #fff8e1; 
+            background-image: var(--batik-pattern);
+        }
+
+        .order-box {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff; /* Box putih agar kontras dengan background cream */
+            border: 3px solid var(--accent-color); 
+            border-radius: 20px;
+            padding: 50px 30px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        .order-box::before {
+            content: "";
+            position: absolute;
+            top: 8px; left: 8px; right: 8px; bottom: 8px;
+            border: 2px dashed rgba(139, 69, 19, 0.2);
+            border-radius: 14px;
+            pointer-events: none;
+        }
+
+        .order-box h3 {
+            font-size: 2.8rem;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .order-box p {
+            color: #555;
+            margin-bottom: 50px;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .order-actions {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .action-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .action-title {
+            font-size: 1rem;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 8px;
+        }
+
+        .btn-gepuk-solid {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 14px 35px;
+            border-radius: 30px;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+            border: none;
+            min-width: 220px;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(160, 48, 48, 0.3);
+        }
+        .btn-gepuk-solid:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(160, 48, 48, 0.5);
+        }
+
+        .btn-gepuk-outline {
+            background-color: transparent;
+            color: var(--accent-color);
+            padding: 12px 33px;
+            border-radius: 30px;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+            border: 3px solid var(--accent-color);
+            min-width: 220px;
+            justify-content: center;
+        }
+        .btn-gepuk-outline:hover {
+            background-color: var(--accent-color);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(139, 69, 19, 0.2);
+        }
+
+        footer {
+            background-color: #2c2c2c;
+            color: #bbb;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h2 { font-size: 2.8rem; }
+            .order-box h3 { font-size: 2.2rem; }
+            .order-box { padding: 40px 20px; margin: 0 10px; }
+            .order-actions { gap: 35px; }
+            .navbar { padding: 0 20px; }
+            .logo-text h1 { font-size: 1.7rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <div class="logo-container">
+                <div class="logo-text">
+                    <h1>Pia Popo</h1>
+                    <span>Resep Legendaris Pontianak</span>
+                </div>
+            </div>
+            <a href="#kontak" class="btn-contact-nav">Pesan Disini</a>
+        </div>
+    </header>
+
+    <section class="hero reveal">
+        <h2>Kehangatan Rasa yang Selalu Kembali</h2>
+        <p>Cita rasa pia legendaris buatan tangan yang tak akan pernah terlupakan. Diolah dengan penuh cinta dan bumbu warisan. ✨</p>
+    </section>
+
+    <div class="container">
+        <h3 class="section-title reveal">Katalog Produk</h3>
+        
+        <div class="product-grid">
+            
+            <div class="product-card reveal">
+                <div class="card-image">
+                    <img src="image/nasturbulat.png" alt="Nastar Bulat">
+                </div>
+                <div class="card-info">
+                    <h3>Nastar Motif Bulat</h3>
+                    <span class="price">Rp 75.000</span>
+                    <p class="description">Cita rasa kue kering tradisional yang autentik. Tekstur renyah namun lembut di dalam.</p>
+                </div>
+            </div>
+
+            <div class="product-card reveal">
+                <div class="card-image">
+                    <img src="image/nastardaun.png" alt="Nastar Daun">
+                </div>
+                <div class="card-info">
+                    <h3>Nastar Motif Daun</h3>
+                    <span class="price">Rp 75.000</span>
+                    <p class="description">Dikemas rapi dalam satu toples, menawarkan tampilan klasik cantik dengan citarasa premium.</p>
+                </div>
+            </div>
+
+            <div class="product-card reveal">
+                <div class="card-image">
+                    <img src="image/tangkwe.png" alt="Pia Tangkwe">
+                </div>
+                <div class="card-info">
+                    <h3>Pia Tangkwe (10 pcs)</h3>
+                    <span class="price">Rp 50.000</span>
+                    <p class="description">Isian manisan buah kundur (tangkwe) asli yang diolah secara higienis tanpa pengawet.</p>
+                </div>
+            </div>
+
+            <div class="product-card reveal">
+                <div class="card-image">
+                    <img src="image/coklatkeju.png" alt="Pia Coklat Keju">
+                </div>
+                <div class="card-info">
+                    <h3>Pia Coklat Keju (10 pcs)</h3>
+                    <span class="price">Rp 50.000</span>
+                    <p class="description">Memadukan manisnya cokelat dan gurihnya keju dengan tekstur kulit renyah berlapis.</p>
+                </div>
+            </div>
+
+            <div class="product-card reveal">
+                <div class="card-image">
+                    <img src="image/keju.png" alt="Pia Keju">
+                </div>
+                <div class="card-info">
+                    <h3>Pia Keju (10 pcs)</h3>
+                    <span class="price">Rp 50.000</span>
+                    <p class="description">Khas Pontianak ini menonjolkan tekstur crispy dengan isian keju lembut yang gurih.</p>
+                </div>
+            </div>
+
+            <div class="product-card reveal">
+                <div class="card-image">
+                    <img src="image/kacanghijau.png" alt="Pia Kacang Hijau">
+                </div>
+                <div class="card-info">
+                    <h3>Pia Kacang Hijau (10 pcs)</h3>
+                    <span class="price">Rp 50.000</span>
+                    <p class="description">Dibuat dari bahan berkualitas tanpa pengawet, dengan isian kacang hijau lembut.</p>
+                </div>
+            </div>
+
+             <div class="product-card reveal">
+                <div class="card-image">
+                    <img src="image/coklat.png" alt="Pia Coklat">
+                </div>
+                <div class="card-info">
+                    <h3>Pia Coklat (10 pcs)</h3>
+                    <span class="price">Rp 50.000</span>
+                    <p class="description">Menghadirkan kulit crispy dan isian cokelat padat dengan rasa manis seimbang.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <section class="order-section-wrapper reveal" id="kontak">
+        <div class="order-box">
+            <h3>Silahkan Pesan Disini</h3>
+            <p>Nikmati kelezatan Pia Popo Legendaris langsung di rumah Anda. Hubungi kami untuk pemesanan personal.</p>
+            
+            <div class="order-actions">
+                <div class="action-group">
+                    <span class="action-title">PESAN SEKARANG</span>
+                    <a href="https://wa.me/6281219503828" class="btn-gepuk-solid">
+                        <svg width="22" height="22" fill="currentColor" viewBox="0 0 16 16"><path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592z"/></svg>
+                        WhatsApp Admin
+                    </a>
+                </div>
+
+                <div class="action-group">
+                    <span class="action-title">INFO SELENGKAPNYA</span>
+                    <a href="https://instagram.com/piapopo_legendaris" class="btn-gepuk-outline">
+                        <svg width="22" height="22" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.234-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/></svg>
+                        Instagram Kami
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Pia Popo - Pia Legendaris Pontianak. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+    </script>
+
+</body>
+</html>
